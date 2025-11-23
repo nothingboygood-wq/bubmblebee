@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BumbleBee Bot — Sweet, Fast, and Powerful</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1:#0a0b0d; --bg-2:#050506;
+      --accent-1:#ffc400; --accent-2:#ff8c00;
+      --muted:rgba(255,255,255,0.6);
+      --glass: rgba(255,255,255,0.03);
+    }
+    [data-theme="light"]{ --bg-1:#f7f7f9; --bg-2:#ffffff; --muted:#222; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:var(--muted);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+      opacity:0;animation:bodyFade 0.8s ease forwards;
+    }
+
+    @keyframes bodyFade{to{opacity:1}}
+    @keyframes floatUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 0px rgba(255,196,0,0.5))}50%{filter:drop-shadow(0 0 12px rgba(255,196,0,1))}}
+    @keyframes cardRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    .honey-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.12}
+    .container{max-width:1200px;margin:0 auto;padding:36px;position:relative;z-index:2;animation:floatUp 0.9s ease forwards}
+    header, .hero section, aside, .plan, .panel, .cmd, .stat{
+      animation:cardRise .7s ease forwards;
+    }
+
+    header{display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;gap:12px;align-items:center}
+    .mark{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));display:grid;place-items:center;font-weight:800;color:#111;animation:glowPulse 2s infinite}
+    nav{display:flex;gap:14px;align-items:center;transition:0.3s}
+    nav a{color:var(--muted);text-decoration:none;font-weight:700;transition:0.3s}
+    nav a:hover{color:#fff;transform:translateY(-2px)}
+
+    .cta{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));padding:10px 16px;border-radius:12px;color:#111;font-weight:800;text-decoration:none;transition:0.3s}
+    .cta:hover{transform:translateY(-4px) scale(1.03)}
+
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:32px;align-items:center;padding:42px 0}
+    h1{font-size:44px;margin:8px 0}
+    .lead{color:var(--muted);max-width:60ch}
+
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{flex:1;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);text-align:center;transition:0.3s}
+    .stat:hover{transform:scale(1.04)}
+    .stat h2{margin:0;font-size:20px}
+    .stat p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    .dashboard{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:28px}
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:12px;transition:0.3s}
+    .panel:hover{transform:translateY(-4px)}
+
+    .card-list{display:grid;gap:12px}
+    .mini{display:flex;justify-content:space-between;align-items:center}
+
+    .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px;animation:fadeIn 1s ease forwards}
+    .plan{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);text-align:center;transition:0.3s}
+    .plan:hover{transform:translateY(-4px) scale(1.02)}
+    .plan .price{font-size:22px;font-weight:800}
+    .plan .cta{margin-top:12px;display:inline-block}
+
+    .commands{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .cmd{padding:12px;border-radius:10px;background:rgba(0,0,0,0.12);transition:0.3s}
+    .cmd:hover{transform:scale(1.03)}
+
+    .ticket{display:inline-flex;gap:10px;align-items:center}
+
+    .count{font-weight:900;font-size:20px}
+
+    .toggle{padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:0.3s}
+    .toggle:hover{transform:scale(1.05)}
+
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr}}
+
+    .bee-emoji{font-size:22px;margin-left:8px}
+  </style>
+</head>
+<body>
+
+  
+  <svg class="honey-bg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <defs>
+      <pattern id="hex" width="120" height="104" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="0.9">
+          <path d="M60 0 L120 30 L120 74 L60 104 L0 74 L0 30 Z" fill="none"></path>
+        </g>
+      </pattern>
+      <linearGradient id="g" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffc400" />
+        <stop offset="1" stop-color="#ff8c00" />
+      </linearGradient>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#hex)" style="mix-blend-mode:overlay;" opacity="0.06"></rect>
+    <g style="transform-origin:50% 50%; animation:rot 40s linear infinite;" opacity="0.12">
+      <rect x="-200" y="-200" width="1400" height="1200" fill="url(#g)"></rect>
+    </g>
+    <style>@keyframes rot{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>
+  </svg>
+
+  <div class="container" id="app">
+    <header>
+      <div class="logo">
+        <div class="mark">BB</div>
+        <div>
+          <div style="font-weight:800">BumbleBee</div>
+          <div style="font-size:12px;color:var(--muted)">Discord Bot • Automation & Fun</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#commands">Commands</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+        <button class="toggle" id="themeToggle">Toggle Theme</button>
+        <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1232384723188449283">Invite</a>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section>
+        <div style="display:flex;align-items:center;gap:10px"><span style="background:linear-gradient(90deg,#fff6d6,#fff0c2);padding:6px 10px;border-radius:999px;font-weight:800;color:#111">700k+ members</span><span style="color:var(--muted);font-weight:700">• Live • 99.99% uptime</span></div>
+        <h1>Sweet automation, <span style="background:linear-gradient(90deg,var(--accent-1),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">honey-smooth</span> performance <span class="bee-emoji">🐝</span></h1>
+        <p class="lead">BumbleBee brings moderation, economy, reaction roles, panels, automod, and fun—scalable to hundreds of thousands of users. Manage everything from the dashboard or via commands.</p>
+
+        <div class="stats" aria-hidden>
+          <div class="stat"><div class="count" data-target="700000">0</div><p>Members</p></div>
+          <div class="stat"><div class="count" data-target="900">0</div><p>Servers</p></div>
+          <div class="stat"><div class="count" data-target="242">0</div><p>Avg Response(ms)</p></div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="cta" href="#dashboard">Open Dashboard</a>
+          <a style="padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);text-decoration:none;color:var(--muted)" href="#docs">Docs</a>
+        </div>
+
+          <div class="panel">
+            <strong>Quick Actions(Soon)</strong>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+              <button style="padding:10px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));font-weight:800">Create Ticket</button>
+              <button style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent">Sync Roles</button>
+              <button style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent">View Logs</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <aside style="min-height:320px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:20px;border-radius:12px">
+        <strong>Dashboard (Soon)</strong>
+        <p style="color:var(--muted);margin-top:8px">(Soon)Sign in with Discord to manage server settings, dashboards, automations and premium features.</p>
+
+        
+        <div style="margin-top:14px;display:flex;gap:10px;flex-direction:column">
+          <a class="cta" id="oauthBtn" href="#" style="text-align:center">Sign in with Discord</a>
+          <small style="color:var(--muted)">Soon</small>
+        </div>
+      </aside>
+    </main>
+    
+    
+    <section id="features" style="margin-top:28px">
+      <h2>Features</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div class="panel"><strong>Moderation</strong><p style="color:var(--muted)">Auto mod, anti-raid, softban, timed mutes.</p></div>
+        <div class="panel"><strong>Economy</strong><p style="color:var(--muted)">Banking, marketplace, rewards, daily bonus.</p></div>
+        <div class="panel"><strong>Automations</strong><p style="color:var(--muted)">Welcome, goodbye, role assignment, webhooks.</p></div>
+      </div>
+
+      <h3 id="commands" style="margin-top:18px">Popular Commands</h3>
+      <div class="commands">
+        <div class="cmd"><code>/ban &lt;user&gt;</code><div style="color:var(--muted);font-size:13px">Ban a user.</div></div>
+        <div class="cmd"><code>/ticket open</code><div style="color:var(--muted);font-size:13px">Create support ticket (recommended for purchases).</div></div>
+        <div class="cmd"><code>/balance</code><div style="color:var(--muted);font-size:13px">View economy balance.</div></div>
+        <div class="cmd"><code>/levels</code><div style="color:var(--muted);font-size:13px">XP & Leaderboards.</div></div>
+      </div>
+    </section>
+
+    
+    <section id="pricing" style="margin-top:28px">
+      <h2>Pricing</h2>
+      <p style="color:var(--muted)">Choose a plan below — to complete purchase, open a ticket in our Discord and our staff will assist.</p>
+
+      <div class="pricing-grid">
+        <div class="plan">
+          <div style="font-weight:800">30 Days</div>
+          <div class="price">₹39</div>
+          <div style="color:var(--muted);margin-top:8px">Full premium access for 30 days.</div>
+          <a class="cta" href="https://discord.gg/jaCVmKFZAB" target="_blank">Open Ticket in Discord</a>
+        </div>
+
+        <div class="plan">
+          <div style="font-weight:800">90 Days</div>
+          <div class="price">₹99</div>
+          <div style="color:var(--muted);margin-top:8px">3 months premium access.</div>
+          <a class="cta" href="https://discord.gg/jaCVmKFZAB" target="_blank">Open Ticket in Discord</a>
+        </div>
+
+        <div class="plan">
+          <div style="font-weight:800">365 Days</div>
+          <div class="price">₹349</div>
+          <div style="color:var(--muted);margin-top:8px">1 year premium access.</div>
+          <a class="cta" href="https://discord.gg/jaCVmKFZAB" target="_blank">Open Ticket in Discord</a>
+        </div>
+
+        <div class="plan">
+          <div style="font-weight:800">Lifetime</div>
+          <div class="price">₹1499</div>
+          <div style="color:var(--muted);margin-top:8px">Permanent premium access.</div>
+          <a class="cta" href="https://discord.gg/jaCVmKFZAB" target="_blank">Open Ticket in Discord</a>
+        </div>
+
+        <div class="plan">
+          <div style="font-weight:800">Lifetime (No Prefix)</div>
+          <div class="price">₹79</div>
+          <div style="color:var(--muted);margin-top:8px">Permanent access without prefix requirement.</div>
+          <a class="cta" href="https://discord.gg/jaCVmKFZAB" target="_blank">Open Ticket in Discord</a>
+        </div>
+      </div>
+
+    </section>
+
+    <footer style="margin-top:40px;padding:20px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center">
+      <div>© BumbleBee •https://discord.com/invite/jaCVmKFZAB </div>
+      <div style="display:flex;gap:12px;align-items:center"><a href="https://discord.gg/jaCVmKFZAB" target="_blank" style="color:var(--muted);text-decoration:none">Support Server</a><span style="font-size:12px;color:var(--muted)">Invite • Docs • Status</span></div>
+    </footer>
+
+  </div>
+
+  <script>
+
+    const root=document.documentElement;
+    const toggle=document.getElementById('themeToggle');
+    const saved=localStorage.getItem('bb-theme');
+    if(saved==='light') document.documentElement.setAttribute('data-theme','light');
+    toggle.addEventListener('click',()=>{
+      const cur=document.documentElement.getAttribute('data-theme');
+      if(cur==='light'){document.documentElement.removeAttribute('data-theme'); localStorage.removeItem('bb-theme');}
+      else {document.documentElement.setAttribute('data-theme','light'); localStorage.setItem('bb-theme','light');}
+    });
+
+    function animateCounts(){
+      document.querySelectorAll('.count').forEach(el=>{
+        const target=parseInt(el.getAttribute('data-target'))||0;
+        let cur=0; const step=Math.max(1,Math.floor(target/120));
+        const iv=setInterval(()=>{cur+=step; if(cur>=target){el.textContent=target.toLocaleString(); clearInterval(iv)} else el.textContent=cur.toLocaleString()},12);
+      });
+    }
+
+    if(document.visibilityState==='visible') animateCounts(); else document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') animateCounts(); });
+
+    document.getElementById('oauthBtn').addEventListener('click', (e)=>{e.preventDefault(); alert('To enable Discord OAuth: implement OAuth2 code flow on your backend and redirect to the dashboard with the received token. This button is a placeholder in the demo.');});
+
+    document.querySelectorAll('a[href*="discord.gg"]').forEach(a=>{
+      a.addEventListener('click', ()=>{  });
+    });
+  </script>
+</body>
+</html>
